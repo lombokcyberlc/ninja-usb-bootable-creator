@@ -351,8 +351,15 @@ ipcMain.handle('write-iso', async (event, { isoPath, usbDevice }) => {
     });
 });
 
-// Build app for specific platform
+// Build app / Open releases page
 ipcMain.handle('build-app', async (event, targetPlatform) => {
+    // If running as packaged app, open GitHub releases page
+    if (app.isPackaged) {
+        shell.openExternal('https://github.com/lombokcyberlc/ninja-usb-bootable-creator/releases');
+        return { success: true, message: 'Membuka halaman releases...' };
+    }
+
+    // If running in development, try to build
     return new Promise((resolve, reject) => {
         const appDir = __dirname;
         let buildCmd = 'npm run build';
