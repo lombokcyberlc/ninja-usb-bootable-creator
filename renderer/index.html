@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Ninja USB Bootable Creator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="logo-wrapper">
+          <div class="logo-icon">
+            <!-- Ninja drawing sword from back -->
+            <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ninja body -->
+              <circle cx="32" cy="20" r="10" fill="#ff6b00" />
+              <!-- Ninja mask/eyes -->
+              <rect x="24" y="17" width="16" height="4" rx="2" fill="#0d0d0d" />
+              <circle cx="27" cy="19" r="1.5" fill="#ffffff" />
+              <circle cx="37" cy="19" r="1.5" fill="#ffffff" />
+              <!-- Body -->
+              <path d="M22 32 L32 28 L42 32 L40 50 L24 50 Z" fill="#1a1a1a" />
+              <!-- Arm reaching back for sword -->
+              <path d="M42 32 Q50 28 48 20" stroke="#ff6b00" stroke-width="4" stroke-linecap="round" fill="none" />
+              <!-- Sword on back -->
+              <rect x="44" y="8" width="4" height="28" rx="1" fill="#666666" />
+              <rect x="42" y="34" width="8" height="3" rx="1" fill="#ff9500" />
+              <!-- Hand grabbing sword -->
+              <circle cx="48" cy="18" r="3" fill="#ff6b00" />
+            </svg>
+          </div>
+          <div class="logo-text">
+            <h1>Ninja USB Bootable Creator</h1>
+            <span class="community">by Lombok Cyber Community</span>
+            <span class="version">v1.0.0</span>
+          </div>
+        </div>
+        <!-- Install Button -->
+        <button id="btnInstall" class="header-btn" title="Pasang ke Sistem">
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M5 17v2a2 2 0 002 2h10a2 2 0 002-2v-2" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Pasang</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content - 3 Steps Layout -->
+    <main class="main-content">
+      <div class="steps-container">
+        <!-- Step 1: Pilih ISO -->
+        <div class="step-card" id="step1">
+          <div class="step-number">1</div>
+          <div class="step-icon" id="isoIcon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+              <circle cx="12" cy="12" r="1" fill="currentColor" />
+            </svg>
+          </div>
+          <h3 class="step-title">Pilih File ISO</h3>
+          <p class="step-description" id="isoDescription">Pilih file image ISO</p>
+          <button id="btnSelectISO" class="step-button">
+            <span class="btn-text">Pilih Image</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="step-actions" id="isoActions" style="display: none;">
+            <button id="btnChangeISO" class="action-btn">Ganti</button>
+          </div>
+          <div class="step-status completed" id="isoStatus" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Connector -->
+        <div class="step-connector">
+          <div class="connector-line"></div>
+        </div>
+
+        <!-- Step 2: Pilih USB -->
+        <div class="step-card" id="step2">
+          <div class="step-number">2</div>
+          <div class="step-icon" id="usbIcon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="3" width="12" height="18" rx="2" stroke="currentColor" stroke-width="2" />
+              <path d="M10 7h4M10 11h4M10 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="step-title">Pilih Tujuan</h3>
+          <p class="step-description" id="usbDescription">Pilih USB drive</p>
+          <button id="btnSelectUSB" class="step-button">
+            <span class="btn-text">Pilih Drive</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none">
+              <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div class="step-actions" id="usbActions" style="display: none;">
+            <button id="btnChangeUSB" class="action-btn">Ganti</button>
+            <button id="btnRefreshUSB" class="action-btn refresh">
+              <svg viewBox="0 0 24 24" fill="none" width="14" height="14">
+                <path d="M1 4v6h6M23 20v-6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="step-status completed" id="usbStatus" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Connector -->
+        <div class="step-connector">
+          <div class="connector-line"></div>
+        </div>
+
+        <!-- Step 3: Tulis -->
+        <div class="step-card" id="step3">
+          <div class="step-number">3</div>
+          <div class="step-icon flash-icon" id="flashIcon">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 class="step-title">Tulis!</h3>
+          <p class="step-description" id="flashDescription">Siap untuk menulis</p>
+          <button id="btnFlash" class="step-button flash-button" disabled>
+            <span class="btn-text">Tulis!</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Section -->
+      <div class="progress-section" id="progressSection" style="display: none;">
+        <div class="progress-info">
+          <span class="progress-label" id="progressLabel">Sedang menulis...</span>
+          <span class="progress-percentage" id="progressPercentage">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-detail" id="progressDetail">Memulai proses penulisan...</p>
+      </div>
+
+      <!-- Status Message -->
+      <div class="status-message" id="statusMessage"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-warning">
+        <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+          <path d="M12 9v4m0 4h.01M12 2L2 22h20L12 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+        <span>Pastikan data penting sudah di-backup sebelum melanjutkan</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- USB Selection Modal -->
+  <div class="modal" id="usbModal">
+    <div class="modal-content usb-modal">
+      <div class="modal-header">
+        <h2>Pilih USB Drive</h2>
+        <button id="btnCloseUSBModal" class="modal-close">
+          <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="usb-list" id="usbList">
+          <div class="loading-drives">
+            <div class="spinner"></div>
+            <p>Memindai USB drive...</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnRefreshDrives" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+            <path d="M1 4v6h6M23 20v-6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" />
+          </svg>
+          Segarkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal" id="confirmModal">
+    <div class="modal-content confirm-modal">
+      <div class="confirm-icon">
+        <svg viewBox="0 0 24 24" fill="none" width="48" height="48">
+          <path d="M12 9v4m0 4h.01M12 2L2 22h20L12 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <h2>Konfirmasi Penulisan</h2>
+      <div class="confirm-details">
+        <div class="confirm-item">
+          <span class="confirm-label">Image:</span>
+          <span class="confirm-value" id="confirmIsoName"></span>
+        </div>
+        <div class="confirm-item danger">
+          <span class="confirm-label">Tujuan:</span>
+          <span class="confirm-value" id="confirmUsbName"></span>
+        </div>
+      </div>
+      <p class="confirm-warning">⚠️ SEMUA DATA DI DRIVE TUJUAN AKAN DIHAPUS!</p>
+      <div class="modal-buttons">
+        <button id="btnCancelFlash" class="btn-secondary">Batal</button>
+        <button id="btnConfirmFlash" class="btn-danger">Ya, Tulis!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Modal -->
+  <div class="modal" id="installModal">
+    <div class="modal-content install-modal">
+      <div class="modal-header">
+        <h2>Pasang ke Sistem</h2>
+        <button id="btnCloseInstallModal" class="modal-close">
+          <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="install-info">Pilih opsi instalasi untuk sistem anda:</p>
+        <div class="install-options">
+          <button class="install-option" id="btnInstallLinux">
+            <svg viewBox="0 0 24 24" fill="none" width="32" height="32">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+              <circle cx="9" cy="10" r="1.5" fill="currentColor" />
+              <circle cx="15" cy="10" r="1.5" fill="currentColor" />
+              <path d="M8 15c1 2 3 3 4 3s3-1 4-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span class="option-name">Linux</span>
+            <span class="option-desc">AppImage / DEB / RPM</span>
+          </button>
+          <button class="install-option" id="btnInstallWindows">
+            <svg viewBox="0 0 24 24" fill="none" width="32" height="32">
+              <rect x="3" y="3" width="8" height="8" fill="currentColor" />
+              <rect x="13" y="3" width="8" height="8" fill="currentColor" />
+              <rect x="3" y="13" width="8" height="8" fill="currentColor" />
+              <rect x="13" y="13" width="8" height="8" fill="currentColor" />
+            </svg>
+            <span class="option-name">Windows</span>
+            <span class="option-desc">Installer / Portable</span>
+          </button>
+          <button class="install-option" id="btnInstallMac">
+            <svg viewBox="0 0 24 24" fill="none" width="32" height="32">
+              <path
+                d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09997 22C7.78997 22.05 6.79997 20.68 5.95997 19.47C4.24997 17 2.93997 12.45 4.69997 9.39C5.56997 7.87 7.12997 6.91 8.81997 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.91 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5Z"
+                fill="currentColor" />
+              <path
+                d="M15.84 3.2C16.54 2.36 17 1.22 16.87 0.07C15.87 0.11 14.65 0.73 13.92 1.56C13.27 2.3 12.71 3.47 12.87 4.58C13.98 4.66 15.11 4.01 15.84 3.2Z"
+                fill="currentColor" />
+            </svg>
+            <span class="option-name">macOS</span>
+            <span class="option-desc">DMG</span>
+          </button>
+        </div>
+        <p class="install-note">* Membutuhkan npm dan electron-builder terpasang</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
